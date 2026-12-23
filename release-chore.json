@@ -1,0 +1,16 @@
+{
+  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+  "description": "Commit updates as `chore(deps): ...`, which release-please hides and doesn't release. The repository adds its own rules after this one for what ships (deps: or fix:). Security fixes are always fix(deps):. Extend it last.",
+  "vulnerabilityAlerts": {
+    "semanticCommitType": "fix",
+    "semanticCommitScope": "deps"
+  },
+  "packageRules": [
+    {
+      "description": "Commit every update as chore(deps): unless a later repository rule says it ships",
+      "matchPackageNames": ["*"],
+      "semanticCommitType": "chore",
+      "semanticCommitScope": "deps"
+    }
+  ]
+}

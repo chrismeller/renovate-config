@@ -1,0 +1,12 @@
+{
+  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+  "description": "Read NuGet packages from the chrismeller GitHub Packages feed. Needs GITHUB_PACKAGES_TOKEN (a classic PAT with only read:packages) in the Mend developer portal's organization credentials; Renovate rejects the whole config while a referenced secret is missing.",
+  "hostRules": [
+    {
+      "hostType": "nuget",
+      "matchHost": "nuget.pkg.github.com",
+      "username": "chrismeller",
+      "password": "{{ secrets.GITHUB_PACKAGES_TOKEN }}"
+    }
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+  "description": "Multi-targeted .NET libraries: each target framework references the Microsoft.AspNetCore/Extensions packages of its own major, so never take a major for them. Moving to a new target framework is a deliberate change.",
+  "packageRules": [
+    {
+      "description": "Keep each target framework's Microsoft.AspNetCore/Extensions packages on its own major",
+      "matchManagers": ["nuget"],
+      "matchPackageNames": ["/^Microsoft\\.(AspNetCore|Extensions)\\./"],
+      "matchUpdateTypes": ["major"],
+      "enabled": false
+    }
+  ]
+}

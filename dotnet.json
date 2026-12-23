@@ -1,0 +1,127 @@
+{
+  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+  "description": ".NET: keep the SDK pins (global.json, mise) and the MCR images in one PR, read mise's bare dotnet pin, treat mise dotnet: tools as exact pins, and group the package families that release together.",
+  "customManagers": [
+    {
+      "customType": "regex",
+      "description": "mise's bare `dotnet` pin. The mise manager can't look it up (dotnet isn't in its tooling table), so extract it as the same dotnet-sdk dep global.json produces. The (?:^|\\n) anchor skips prefixed tools such as \"dotnet:aspire.cli\" and the word dotnet in comments.",
+      "managerFilePatterns": [
+        "/(^|/)mise(\\.[^/]+)?\\.toml$/"
+      ],
+      "matchStrings": [
+        "(?:^|\\n)dotnet\\s*=\\s*\"(?<currentValue>[^\"]+)\""
+      ],
+      "depNameTemplate": "dotnet-sdk",
+      "datasourceTemplate": "dotnet-version"
+    }
+  ],
+  "packageRules": [
+    {
+      "description": "mise dotnet: tools resolve through NuGet versioning, which reads a bare version as a minimum and never offers an update. Loose versioning treats the pin as exact.",
+      "matchManagers": [
+        "mise"
+      ],
+      "matchDepNames": [
+        "/^dotnet:/"
+      ],
+      "versioning": "loose"
+    },
+    {
+      "description": "One PR for every .NET SDK source: global.json, mise pins, and the mcr.microsoft.com/dotnet and devcontainers/dotnet images. internalChecksFilter none keeps all members in the branch together; the stability-days status check still holds the PR for the SDK's release age. custom.regex is the id the mise regex above is matched by.",
+      "groupName": ".NET SDK and images",
+      "groupSlug": "dotnet-sdk",
+      "internalChecksFilter": "none",
+      "matchDepNames": [
+        "/^(dotnet|dotnet-sdk)$/",
+        "/^mcr\\.microsoft\\.com\\/dotnet\\//",
+        "/^mcr\\.microsoft\\.com\\/devcontainers\\/dotnet$/"
+      ],
+      "matchManagers": [
+        "nuget",
+        "mise",
+        "custom.regex",
+        "dockerfile",
+        "docker-compose",
+        "devcontainer"
+      ]
+    },
+    {
+      "description": "MCR publishes no release timestamps, so under timestamp-required the age check never passes and strict filtering drops the images from the group. timestamp-optional exempts only releases with no timestamp. custom.regex covers images a repo tracks through its own regex, such as an ARG in a Dockerfile.",
+      "matchDepNames": [
+        "/^mcr\\.microsoft\\.com\\/dotnet\\//",
+        "/^mcr\\.microsoft\\.com\\/devcontainers\\/dotnet$/"
+      ],
+      "matchManagers": [
+        "dockerfile",
+        "docker-compose",
+        "devcontainer",
+        "custom.regex"
+      ],
+      "minimumReleaseAgeBehaviour": "timestamp-optional"
+    },
+    {
+      "description": "Aspire hosting packages, the AppHost SDK and the Aspire CLI must share a version. Uses the built-in monorepo group's name, so it lands in the same branch.",
+      "groupName": "aspire monorepo",
+      "matchPackageNames": [
+        "/^Aspire(\\.|$)/",
+        "/^dotnet:aspire\\.cli$/i"
+      ]
+    },
+    {
+      "description": "The dotnet-ef tool must match the EF Core runtime it generates migrations for. EF Core is already in config:best-practices' dotnet monorepo group (with Microsoft.Extensions, which it depends on), so put the tool in that group rather than splitting EF Core out.",
+      "groupName": "dotnet monorepo",
+      "matchPackageNames": [
+        "dotnet-ef",
+        "dotnet:dotnet-ef"
+      ]
+    },
+    {
+      "description": "OpenTelemetry SDK, exporters and instrumentation (core and contrib repos) depend on each other's versions",
+      "groupName": "OpenTelemetry",
+      "groupSlug": "opentelemetry",
+      "matchDatasources": [
+        "nuget"
+      ],
+      "matchPackageNames": [
+        "OpenTelemetry",
+        "OpenTelemetry.*"
+      ]
+    },
+    {
+      "description": "xunit and the Microsoft.Testing.Platform runner and extensions it runs on",
+      "groupName": "xunit and Microsoft.Testing.Platform",
+      "groupSlug": "xunit",
+      "matchDatasources": [
+        "nuget"
+      ],
+      "matchPackageNames": [
+        "/^xunit(\\.|$)/",
+        "Microsoft.Testing.*"
+      ]
+    },
+    {
+      "description": "NSubstitute and its analyzers",
+      "groupName": "NSubstitute",
+      "groupSlug": "nsubstitute",
+      "matchDatasources": [
+        "nuget"
+      ],
+      "matchPackageNames": [
+        "NSubstitute",
+        "NSubstitute.*"
+      ]
+    },
+    {
+      "description": "Verify and its adapters (Verify.XunitV3, Verify.Bunit, ...) each float the core Verify package; a solo bump can resolve a core version another adapter wasn't built for (MissingMethodException at test time)",
+      "groupName": "Verify",
+      "groupSlug": "verify",
+      "matchDatasources": [
+        "nuget"
+      ],
+      "matchPackageNames": [
+        "Verify",
+        "Verify.*"
+      ]
+    }
+  ]
+}

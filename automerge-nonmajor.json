@@ -1,0 +1,11 @@
+{
+  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+  "description": "Merge every non-major update once all of its checks pass. Majors still wait for Dependency Dashboard approval. The repository must have CI that runs on Renovate's PRs: with no checks at all, Renovate does not automerge.",
+  "packageRules": [
+    {
+      "description": "Automerge minor, patch, pin and digest updates",
+      "matchUpdateTypes": ["minor", "patch", "pin", "pinDigest", "digest"],
+      "automerge": true
+    }
+  ]
+}

@@ -1,0 +1,39 @@
+{
+  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+  "description": "Base settings for every chrismeller repository: best-practices, security alerts, a 3-day release age, majors held for approval, Conventional Commits, and non-major GitHub Actions automerge.",
+  "extends": [
+    "config:best-practices",
+    "security:openssf-scorecard",
+    ":combinePatchMinorReleases",
+    ":automergePr",
+    "customManagers:githubActionsVersions"
+  ],
+  "labels": ["dependencies"],
+  "minimumReleaseAge": "3 days",
+  "internalChecksFilter": "strict",
+  "semanticCommits": "enabled",
+  "platformAutomerge": false,
+  "major": {
+    "dependencyDashboardApproval": true
+  },
+  "vulnerabilityAlerts": {
+    "enabled": true,
+    "labels": ["dependencies", "security"],
+    "minimumReleaseAge": null,
+    "schedule": ["at any time"],
+    "dependencyDashboardApproval": false
+  },
+  "osvVulnerabilityAlerts": true,
+  "dependencyDashboard": {
+    "osvVulnerabilitySummary": "all"
+  },
+  "packageRules": [
+    {
+      "description": "Merge non-major GitHub Actions updates once every check passes, without waiting out minimumReleaseAge",
+      "matchManagers": ["github-actions"],
+      "matchUpdateTypes": ["minor", "patch", "pin", "pinDigest", "digest"],
+      "minimumReleaseAge": null,
+      "automerge": true
+    }
+  ]
+}

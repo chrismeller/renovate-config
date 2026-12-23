@@ -1,0 +1,12 @@
+{
+  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+  "description": "Commit every update as `fix(deps): ...`, which release-please releases as a patch with its default changelog sections. Extend it last so it overrides config:best-practices' fix/chore split.",
+  "packageRules": [
+    {
+      "description": "Commit every update as fix(deps):",
+      "matchPackageNames": ["*"],
+      "semanticCommitType": "fix",
+      "semanticCommitScope": "deps"
+    }
+  ]
+}

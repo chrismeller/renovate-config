@@ -1,0 +1,15 @@
+{
+  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+  "description": "Tailwind CSS standalone CLI: one PR for every pin (mise, Dockerfile ARG, CI), since a stylesheet built by two versions differs.",
+  "packageRules": [
+    {
+      "description": "Group every Tailwind CLI pin into one PR",
+      "groupName": "Tailwind CSS CLI",
+      "groupSlug": "tailwindcss",
+      "matchPackageNames": ["/(^|[:/])tailwindlabs\\/tailwindcss$/"],
+      "prBodyNotes": [
+        "If this repository pins a checksum for the Tailwind binary, update it from the release's `sha256sums.txt` before merging."
+      ]
+    }
+  ]
+}

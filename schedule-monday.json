@@ -1,0 +1,8 @@
+{
+  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+  "description": "Create update branches and PRs only on Mondays (UTC), including lock file maintenance. The whole day rather than schedule:weekly's 0-3am, because the hosted Mend app visits each repository only every few hours. Security fixes ignore it (default preset), automerge isn't limited to Monday (automergeSchedule), open PRs are still rebased during the week, and a checkbox on the Dependency Dashboard creates any pending PR at once.",
+  "schedule": ["* * * * 1"],
+  "lockFileMaintenance": {
+    "schedule": ["* * * * 1"]
+  }
+}

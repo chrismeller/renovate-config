@@ -1,0 +1,17 @@
+{
+  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+  "description": "Containers: Dockerfile and Compose base images, versions marked with `# renovate:` comments in Dockerfiles, and Dev Container Features.",
+  "extends": [
+    "preview:dockerVersions",
+    "preview:dockerCompose",
+    "customManagers:dockerfileVersions"
+  ],
+  "packageRules": [
+    {
+      "description": "Dev Container Features reject image:tag@sha256, so never pin them by digest",
+      "matchManagers": ["devcontainer"],
+      "matchDepTypes": ["feature"],
+      "pinDigests": false
+    }
+  ]
+}
